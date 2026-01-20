@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BangerHitz Music Upload Form</title>
+<style>
+  body { background:#111; color:#fff; font-family:Arial,sans-serif; }
+  .container { max-width:700px; margin:auto; padding:20px; background:#111; border-radius:10px; box-sizing:border-box; }
+  .inputField { width:100%; padding:10px; margin:5px 0 15px 0; background:#000; color:#fff; border:none; border-radius:5px; box-sizing:border-box; }
+  #payBtn { padding:15px 30px; background:#ADFF2F; border:none; border-radius:10px; cursor:pointer; font-weight:bold; width:100%; max-width:300px; }
+  @media screen and (max-width:600px){ #payBtn { width:100% !important; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Responsive Music Upload Form -->
+  <h1 style="text-align:center; color:#ADFF2F;">Upload Your Music 🎵</h1>
+  <form id="musicForm" action="https://formsubmit.co/boy455818@gmail.com" method="POST" enctype="multipart/form-data">
+    
+    <label>Artist / Stage Name *</label>
+    <input type="text" name="artist_name" required class="inputField">
+    
+    <label>Featured Artists (Optional)</label>
+    <input type="text" name="featured_artists" class="inputField">
+    
+    <label>Song Title *</label>
+    <input type="text" name="song_title" required class="inputField">
+    
+    <label>Primary Genre *</label>
+    <input type="text" name="primary_genre" required class="inputField">
+    
+    <label>Secondary Genre (Optional)</label>
+    <input type="text" name="secondary_genre" class="inputField">
+    
+    <label>Language *</label>
+    <input type="text" name="language" required class="inputField">
+    
+    <label>Explicit Content? *</label>
+    <select name="explicit_content" required class="inputField">
+      <option value="No">No</option>
+      <option value="Yes">Yes</option>
+    </select>
+    
+    <label>Song File (MP3/WAV) *</label>
+    <input type="file" id="songFile" name="song_file" accept=".mp3,.wav" required class="inputField">
+    <p id="songPreview" style="font-size:14px; color:#ADFF2F;"></p>
+    
+    <label>Cover Art (JPG/PNG)</label>
+    <input type="file" id="coverFile" name="cover_art" accept=".jpg,.png" class="inputField">
+    <img id="coverPreview" src="" style="max-width:100%; margin-top:10px; display:none; border-radius:5px;">
+    
+    <label>Distribute to Major Stores? *</label>
+    <select id="distributeSelect" required class="inputField">
+      <option value="No">No</option>
+      <option value="Yes">Yes</option>
+    </select>
+
+    <div id="proFields" style="display:none; margin-top:10px;">
+      <label>Release Date *</label>
+      <input type="date" name="release_date" class="inputField">
+      <label>Publishing Info</label>
+      <input type="text" name="publishing_info" class="inputField">
+      <label>Copyright Info</label>
+      <input type="text" name="copyright_info" class="inputField">
+      <label>Release Description</label>
+      <textarea name="release_description" class="inputField"></textarea>
+
+      <label>Participants & Roles 🎤🎧</label>
+      <div id="rolesContainer" style="margin-bottom:20px;">
+        <div class="roleEntry">
+          <input type="text" name="participant_name[]" placeholder="Participant Name" class="inputField">
+          <select name="participant_role[]" class="inputField">
+            <option value="Vocalist">Vocalist</option>
+            <option value="Producer">Producer</option>
+            <option value="Mixing Engineer">Mixing Engineer</option>
+            <option value="Mastering Engineer">Mastering Engineer</option>
+            <option value="Featured Artist">Featured Artist</option>
+            <option value="Other">Other</option>
+          </select>
+          <button type="button" class="removeRole" style="margin:5px; background:red; color:white; border:none; border-radius:5px; padding:5px 10px;">Remove</button>
+        </div>
+      </div>
+      <button type="button" id="addRole" style="margin-bottom:20px; padding:10px 20px; background:#ADFF2F; border:none; border-radius:5px; cursor:pointer;">+ Add Participant</button>
+    </div>
+
+    <div style="text-align:center; margin:20px 0;">
+      <button type="button" id="payBtn">Pay 30 GHS & Submit</button>
+    </div>
+
+    <input type="hidden" name="_subject" value="New Music Upload">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="#successMsg">
+  </form>
+
+  <div id="successMsg" style="display:none; text-align:center; margin-top:20px; color:#ADFF2F; font-weight:bold;">
+    ✅ Your music upload has been received! We will get in touch shortly.
+  </div>
+</div>
+
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script>
+document.getElementById('distributeSelect').addEventListener('change', function() {
+  document.getElementById('proFields').style.display = this.value === 'Yes' ? 'block' : 'none';
+});
+document.getElementById('songFile').addEventListener('change', function(){
+  const fileName = this.files[0]?.name || '';
+  document.getElementById('songPreview').textContent = fileName ? 'Selected File: ' + fileName : '';
+});
+document.getElementById('coverFile').addEventListener('change', function(){
+  const preview = document.getElementById('coverPreview');
+  if(this.files && this.files[0]){
+    const reader = new FileReader();
+    reader.onload = e => { preview.src = e.target.result; preview.style.display = 'block'; }
+    reader.readAsDataURL(this.files[0]);
+  } else { preview.style.display = 'none'; }
+});
+const rolesContainer = document.getElementById('rolesContainer');
+document.getElementById('addRole').addEventListener('click', function() {
+  const div = document.createElement('div');
+  div.className = 'roleEntry';
+  div.innerHTML = `
+    <input type="text" name="participant_name[]" placeholder="Participant Name" class="inputField">
+    <select name="participant_role[]" class="inputField">
+      <option value="Vocalist">Vocalist</option>
+      <option value="Producer">Producer</option>
+      <option value="Mixing Engineer">Mixing Engineer</option>
+      <option value="Mastering Engineer">Mastering Engineer</option>
+      <option value="Featured Artist">Featured Artist</option>
+      <option value="Other">Other</option>
+    </select>
+    <button type="button" class="removeRole" style="margin:5px; background:red; color:white; border:none; border-radius:5px; padding:5px 10px;">Remove</button>
+  `;
+  rolesContainer.appendChild(div);
+  div.querySelector('.removeRole').addEventListener('click', function() { div.remove(); });
+});
+document.querySelectorAll('.removeRole').forEach(btn => {
+  btn.addEventListener('click', function() { btn.parentElement.remove(); });
+});
+document.getElementById('payBtn').addEventListener('click', function(){
+  const handler = PaystackPop.setup({
+    key: 'pk_live_e0c3ea6685b93e31d4f7f3121413dbf031b20bc1',
+    email: 'boy455818@gmail.com',
+    amount: 3000,
+    currency: 'GHS',
+    callback: function(response){
+      document.getElementById('successMsg').style.display = 'block';
+      document.getElementById('musicForm').submit();
+    },
+    onClose: function(){ alert('Payment was not completed.'); }
+  });
+  handler.openIframe();
+});
+</script>
+</body>
+  </html>
